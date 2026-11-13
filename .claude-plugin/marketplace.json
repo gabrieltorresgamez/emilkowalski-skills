@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "emil-skills",
+  "metadata": {
+    "description": "Emil Kowalski's UI and animation skills (aiforui.dev/skills), mirrored daily from github.com/emilkowalski/skills."
+  },
+  "owner": {
+    "name": "Gabriel Torres"
+  },
+  "plugins": [
+    {
+      "name": "emil-skills",
+      "description": "Skills that teach agents to build better interfaces: animation, design engineering, gestures, Apple design, UI review and more.",
+      "author": {
+        "name": "Emil Kowalski"
+      },
+      "source": "./",
+      "strict": false,
+      "skills": "./skills/",
+      "category": "design",
+      "homepage": "https://aiforui.dev/skills",
+      "license": "MIT",
+      "tags": ["design", "animation", "frontend", "ui", "skills"]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+name: Sync skills from upstream
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull latest skills from emilkowalski/skills
+        run: |
+          git clone --depth 1 https://github.com/emilkowalski/skills /tmp/upstream
+          rsync -a --delete /tmp/upstream/skills/ skills/
+          cp /tmp/upstream/LICENSE LICENSE
+          echo "UPSTREAM_SHA=$(git -C /tmp/upstream rev-parse --short HEAD)" >> "$GITHUB_ENV"
+
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Sync skills from emilkowalski/skills@${UPSTREAM_SHA}"
+            git push
+          else
+            echo "Already up to date."
+          fi
